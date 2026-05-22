@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>{{ book.title }}</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body {
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    #0F0D0B,
+                    #1B1714
+                );
+
+            color: #F5E6D3;
+        }
+
+        .detail-card {
+
+            background: #241F1A;
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            border: 1px solid #3A312A;
+        }
+
+        .book-image {
+
+            width: 100%;
+
+            height: 700px;
+
+            object-fit: cover;
+        }
+
+        .btn-custom {
+
+            background: #E9DED0;
+
+            color: #111;
+
+            border: none;
+
+            border-radius: 14px;
+
+            padding: 12px 20px;
+
+            font-weight: 600;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <a
+        href="/"
+        class="btn btn-custom mb-4"
+    >
+        ← Orqaga
+    </a>
+
+    <div class="detail-card">
+
+        {% if book.image %}
+
+        <img
+            src="{{ book.image.url }}"
+            class="book-image"
+        >
+
+        {% endif %}
+
+        <div class="p-5">
+
+            <h1 class="fw-bold mb-3">
+
+                {{ book.title }}
+
+            </h1>
+
+            <h4
+                style="color:#D4A373;"
+                class="mb-4"
+            >
+
+                {{ book.author }}
+
+            </h4>
+
+            <p
+                style="
+                    color:#D8C3A5;
+                    line-height:1.8;
+                "
+            >
+
+                {{ book.description }}
+
+            </p>
+
+            <h2 class="mt-4 fw-bold">
+
+                {{ book.price|floatformat:0 }} so'm
+
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
